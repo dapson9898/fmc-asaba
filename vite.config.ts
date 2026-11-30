@@ -2,7 +2,10 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
-import {defineConfig, Plugin} from 'vite';
+import {defineConfig, loadEnv, Plugin} from 'vite';
+
+const DEFAULT_NEWS_API_URL =
+  'http://diplomatic-emerald-hare.198-54-125-32.cpanel.site/fmc_admin/api/news';
 
 function mediaPlugin(): Plugin {
   return {
@@ -63,7 +66,10 @@ function mediaPlugin(): Plugin {
 }
 // LINT.ThenChange(//depot/google3/java/com/google/alkali/boq/makersuite/applet_dev_service/templates/initializers/react_theme/vite.config.ts:aistudio_media_plugin)
 
-export default defineConfig(() => {
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), '');
+  const newsApiUrl = new URL(env.NEWS_API_URL || DEFAULT_NEWS_API_URL);
+
   return {
     plugins: [react(), tailwindcss(), mediaPlugin()],
     resolve: {
@@ -76,6 +82,15 @@ export default defineConfig(() => {
       port: 3000,
       hmr: process.env.DISABLE_HMR !== 'true',
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
+      proxy: {
+        '/api/news': {
+          target: newsApiUrl.origin,
+          changeOrigin: true,
+          secure: true,
+          rewrite: (requestPath) =>
+            requestPath.replace(/^\/api\/news/, newsApiUrl.pathname),
+        },
+      },
     },
   };
 });

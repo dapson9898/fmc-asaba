@@ -1,10 +1,9 @@
 import { NewsArticle } from '../types';
 import sampleNewsImage from '../assets/images/Sample_news.png';
 
-const DIRECT_NEWS_API_URL =
-  'http://diplomatic-emerald-hare.198-54-125-32.cpanel.site/fmc_admin/api/news';
+const configuredNewsApiUrl = import.meta.env.VITE_NEWS_API_URL?.trim();
 
-export const NEWS_API_URL = import.meta.env.DEV ? DIRECT_NEWS_API_URL : '/api/news';
+export const NEWS_API_URL = configuredNewsApiUrl || '/api/news';
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null;

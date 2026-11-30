@@ -1,5 +1,5 @@
 const DEFAULT_NEWS_API_URL =
-  'http://diplomatic-emerald-hare.198-54-125-32.cpanel.site/fmc_admin/api/news';
+  'https://diplomatic-emerald-hare.198-54-125-32.cpanel.site/fmc_admin/api/news';
 
 export default async function handler(request, response) {
   if (request.method !== 'GET') {
