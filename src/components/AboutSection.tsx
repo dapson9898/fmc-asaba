@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Eye, Compass, ShieldCheck, ArrowRight, X, Calendar, CheckCircle2, Award, Building, Sparkles } from 'lucide-react';
-import aboutImage from '../assets/images/fmc_about_nurses.jpg';
+import aboutImage from '../assets/images/unnamed.webp';
 
 interface AboutSectionProps {
   onExploreDepartments?: () => void;
@@ -137,7 +137,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onExploreDepartments
               <div className="relative w-full h-full rounded-full overflow-hidden border-8 border-white shadow-2xl bg-slate-900">
                 <img
                   src={aboutImage}
-                  alt="FMC Asaba Medical Professionals and Nursing Staff"
+                  alt="Main entrance of Federal Medical Centre Asaba"
                   className="w-full h-full object-cover object-center transform hover:scale-105 transition-transform duration-700"
                   referrerPolicy="no-referrer"
                   loading="lazy"

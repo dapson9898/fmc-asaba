@@ -15,7 +15,6 @@ import { DepartmentsPage } from './components/DepartmentsSection';
 import { RecruitmentsSection } from './components/RecruitmentsSection';
 import { GetInTouchSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
-import { BackgroundVideo } from './components/BackgroundVideo';
 import { DepartmentWriteup } from './components/DepartmentWriteup';
 import { NewsArticleModal } from './components/NewsArticleModal';
 import Gallery from './components/Gallery';
@@ -153,10 +152,7 @@ export default function App() {
         </main>
       ) : department && content ? (
         <main id="mainframe-app" className="w-full bg-black text-white selection:bg-emerald-500 selection:text-black">
-          <section className="relative min-h-screen w-full overflow-hidden">
-            <BackgroundVideo source={content.backgroundVideo} />
-          </section>
-          <section className="relative z-10 min-h-screen w-full bg-black">
+          <section className="relative z-10 w-full bg-[#04120d]">
             <DepartmentWriteup
               department={department}
               content={content}

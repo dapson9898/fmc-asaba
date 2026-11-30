@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { Department, DepartmentContent } from '../data/departments';
 
 interface DepartmentWriteupProps {
@@ -32,6 +32,15 @@ export function DepartmentWriteup({ department, content, onBackToDepartmentsList
     }
   };
 
+  // Feeds the cursor position to whichever glow block is hovered (used by the neon spotlight)
+  const handleGlowMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const target = (e.target as HTMLElement).closest<HTMLElement>('.neon-glow');
+    if (!target) return;
+    const rect = target.getBoundingClientRect();
+    target.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+    target.style.setProperty('--my', `${e.clientY - rect.top}px`);
+  };
+
   return (
     <section
       id="department-details"
@@ -40,6 +49,7 @@ export function DepartmentWriteup({ department, content, onBackToDepartmentsList
       {/* Content wrapper card with modern frosted glass effect that lets the medical scanner background peek through */}
       <div
         id="department-main-card"
+        onMouseMove={handleGlowMove}
         className="bg-black/80 backdrop-blur-2xl border border-white/15 rounded-3xl p-6 sm:p-10 md:p-14 shadow-2xl text-white transition-all duration-300"
       >
         {/* Section Header */}
@@ -103,7 +113,7 @@ export function DepartmentWriteup({ department, content, onBackToDepartmentsList
             {/* Profile Card for HOD */}
             <div
               id="hod-profile-card"
-              className="bg-neutral-900/90 border border-white/10 rounded-2xl overflow-hidden shadow-xl"
+              className="neon-glow bg-neutral-900/90 border border-white/10 rounded-2xl overflow-hidden shadow-xl"
             >
               {/* Image Frame */}
               <div className="relative aspect-[3/4] w-full overflow-hidden bg-neutral-950">
@@ -167,11 +177,11 @@ export function DepartmentWriteup({ department, content, onBackToDepartmentsList
 
             {/* Quick Department Stat Pills */}
             <div className="grid grid-cols-2 gap-3 text-center">
-              <div className="p-3 bg-white/5 border border-white/10 rounded-xl">
+              <div className="neon-glow p-3 bg-white/5 border border-white/10 rounded-xl">
                 <span className="text-xl font-bold text-white">{content.stats[0].value}</span>
                 <p className="text-xs text-neutral-400 mt-0.5">{content.stats[0].label}</p>
               </div>
-              <div className="p-3 bg-white/5 border border-white/10 rounded-xl">
+              <div className="neon-glow p-3 bg-white/5 border border-white/10 rounded-xl">
                 <span className={`text-xl font-bold ${content.stats[1].accent ? 'text-emerald-400' : 'text-white'}`}>{content.stats[1].value}</span>
                 <p className="text-xs text-neutral-400 mt-0.5">{content.stats[1].label}</p>
               </div>
@@ -181,48 +191,67 @@ export function DepartmentWriteup({ department, content, onBackToDepartmentsList
           {/* Right Column: Main Write-Up, Services List, Vision & Team Photo */}
           <div className="md:col-span-7 lg:col-span-8 flex flex-col gap-8">
             {/* Primary Paragraph */}
-            <div className="text-neutral-100 text-lg sm:text-xl leading-relaxed">
-              <p id="dept-overview-p1" className="font-normal">
+            <div className="neon-glow p-5 sm:p-6 rounded-2xl border border-transparent text-neutral-100 text-lg sm:text-xl leading-relaxed">
+              <p id="dept-overview-p1" className="font-normal whitespace-pre-line">
                 {content.overview}
               </p>
             </div>
 
             {/* Secondary Paragraph & Services Subheading */}
-            <div id="digital-services" className="text-neutral-200 text-base sm:text-lg leading-relaxed">
-              <p id="dept-overview-p2" className="text-neutral-300">
-                {content.introduction}
-              </p>
-            </div>
+            {content.introduction && (
+              <div id="digital-services" className="neon-glow p-5 sm:p-6 rounded-2xl border border-transparent text-neutral-200 text-base sm:text-lg leading-relaxed">
+                <p id="dept-overview-p2" className="text-neutral-300 whitespace-pre-line">
+                  {content.introduction}
+                </p>
+              </div>
+            )}
 
             {/* Bulleted List of Services */}
             <div id="dept-services-list" className="space-y-4">
               {content.services.map((item, index) => (
                 <div
                   key={index}
-                  className="flex items-start gap-3.5 p-4 rounded-xl bg-white/[0.04] border border-white/[0.08] hover:bg-white/[0.08] hover:border-white/20 transition-colors"
+                  className="neon-glow flex items-start gap-3.5 p-4 rounded-xl bg-white/[0.04] border border-white/[0.08]"
                 >
                   <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-400" />
                   <div className="text-sm sm:text-base leading-relaxed">
                     <strong className="text-white font-semibold">
                       {item.title}
                     </strong>{' '}
-                    <span className="text-neutral-300">
-                      {item.description}
-                    </span>
+                    {item.description && (
+                      <span className="text-neutral-300">
+                        {item.description}
+                      </span>
+                    )}
                   </div>
                 </div>
               ))}
             </div>
 
+            {/* Clinic Days (shown only when the department provides them) */}
+            {content.clinicDays && (
+              <div
+                id="clinic-days"
+                className="neon-glow p-6 sm:p-7 rounded-2xl bg-white/[0.04] border border-white/[0.08] text-neutral-200 text-base sm:text-lg leading-relaxed"
+              >
+                <h4 className="text-emerald-400 text-xs uppercase tracking-wider font-semibold mb-2">
+                  Clinic Days
+                </h4>
+                <p id="dept-clinic-days-text" className="text-neutral-300 whitespace-pre-line">
+                  {content.clinicDays}
+                </p>
+              </div>
+            )}
+
             {/* Vision & Mandate Paragraph */}
             <div
               id="vision"
-              className="p-6 sm:p-7 rounded-2xl bg-emerald-950/30 border border-emerald-500/20 text-neutral-200 text-base sm:text-lg leading-relaxed mt-2"
+              className="neon-glow p-6 sm:p-7 rounded-2xl bg-emerald-950/30 border border-emerald-500/20 text-neutral-200 text-base sm:text-lg leading-relaxed mt-2"
             >
               <h4 className="text-emerald-400 text-xs uppercase tracking-wider font-semibold mb-2">
                 Vision & Sustained Growth
               </h4>
-              <p id="dept-vision-text">
+              <p id="dept-vision-text" className="whitespace-pre-line">
                 {content.vision}
               </p>
 
@@ -288,7 +317,7 @@ export function DepartmentWriteup({ department, content, onBackToDepartmentsList
                   FMC Asaba Headquarters
                 </span>
               </div>
-              <div className="relative rounded-2xl overflow-hidden border border-white/15 shadow-xl bg-neutral-950 group">
+              <div className="neon-glow relative rounded-2xl overflow-hidden border border-white/15 shadow-xl bg-neutral-950 group">
                 <img
                   id="it-team-group-photo"
                   src={content.teamImage}

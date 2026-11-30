@@ -21,6 +21,7 @@ import {
   ArrowRight,
   Stethoscope,
   Building2,
+  Landmark,
   ChevronRight
 } from 'lucide-react';
 import { Link } from './Link';
@@ -71,8 +72,17 @@ function getDepartmentIcon(id: string) {
       return Scale;
     case 'social-welfare':
       return Users;
+    case 'finance-accounts':
+      return Landmark;
     case 'stores-supplies':
       return Package;
+    case 'medical-microbiology-parasitology':
+    case 'medical-laboratory-services':
+      return FlaskConical;
+    case 'nhia-unit':
+      return Shield;
+    case 'orthopaedics':
+      return Activity;
     default:
       return Stethoscope;
   }
@@ -101,11 +111,12 @@ export function DepartmentsPage() {
         'physiotherapy',
         'surgery',
         'family-medicine',
-        'nursing-services'
+        'nursing-services',
+        'orthopaedics'
       ].includes(dept.id);
     }
     if (selectedFilter === 'Diagnostic') {
-      return ['cdcr', 'haematology', 'pathology', 'radiology', 'pharmacy'].includes(dept.id);
+      return ['cdcr', 'haematology', 'pathology', 'radiology', 'pharmacy', 'medical-microbiology-parasitology', 'medical-laboratory-services'].includes(dept.id);
     }
     if (selectedFilter === 'Support') {
       return [
@@ -115,7 +126,9 @@ export function DepartmentsPage() {
         'internal-audit',
         'servicom',
         'social-welfare',
-        'stores-supplies'
+        'stores-supplies',
+        'nhia-unit',
+        'finance-accounts'
       ].includes(dept.id);
     }
     return true;

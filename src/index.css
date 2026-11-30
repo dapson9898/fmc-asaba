@@ -63,3 +63,102 @@
 .news-article-content ol {
   list-style: decimal;
 }
+
+/* ── Department page ── */
+.font-serif-display {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-optical-sizing: auto;
+}
+
+.dept-cross-pattern {
+  background-image:
+    radial-gradient(ellipse at 15% 0%, rgba(16, 124, 65, 0.35), transparent 55%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 21v14M21 28h14' stroke='%2334d399' stroke-opacity='.11' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent);
+  mask-image: linear-gradient(to bottom, #000 45%, transparent);
+}
+
+.dept-ecg {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: dept-ecg-draw 2.6s cubic-bezier(0.45, 0, 0.2, 1) 0.4s forwards;
+}
+
+@keyframes dept-ecg-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dept-ecg {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+.dept-hero-photo {
+  animation: dept-photo-drift 28s ease-in-out infinite alternate;
+}
+@keyframes dept-photo-drift {
+  from { transform: scale(1.04); }
+  to   { transform: scale(1.12) translateX(-1.5%); }
+}
+
+.dept-ghost {
+  font-size: clamp(7rem, 24vw, 21rem);
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(52, 211, 153, 0.22);
+}
+
+.dept-marquee { overflow: hidden; }
+.dept-marquee-track { animation: dept-marquee 45s linear infinite; }
+.dept-marquee:hover .dept-marquee-track { animation-play-state: paused; }
+@keyframes dept-marquee {
+  to { transform: translateX(-50%); }
+}
+
+.dept-spot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.25s;
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(52, 211, 153, 0.18), transparent 70%);
+  pointer-events: none;
+}
+.dept-spot:hover::before { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dept-hero-photo, .dept-marquee-track { animation: none; }
+  .dept-marquee { overflow-x: auto; }
+}
+
+/* ── Neon hover glow for department page content blocks ── */
+.neon-glow {
+  position: relative;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+}
+.neon-glow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 5;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 200, 90, 0.16), rgba(0, 120, 60, 0.06) 55%, transparent 80%);
+}
+.neon-glow:hover {
+  border-color: rgba(0, 220, 110, 0.55);
+  background-color: rgba(0, 70, 35, 0.22);
+  box-shadow:
+    0 0 0 1px rgba(0, 220, 110, 0.30),
+    0 0 18px rgba(0, 200, 90, 0.28),
+    0 0 42px rgba(0, 150, 70, 0.18),
+    inset 0 0 26px rgba(0, 200, 90, 0.10);
+}
+.neon-glow:hover::after { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .neon-glow, .neon-glow::after { transition: none; }
+}
