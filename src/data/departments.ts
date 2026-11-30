@@ -1,4 +1,5 @@
 const fmcemail= 'info@fmcasaba.org';
+const email= 'info@fmcasaba.org';
 
 import defaultprofile from '../assets/images/profile.jpg';
 import itTeamPhoto from '../assets/images/it_team.jpg';
