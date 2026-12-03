@@ -48,12 +48,45 @@ const isNewsArticle = (value: unknown): value is NewsArticle => {
 };
 
 export async function fetchNewsArticles(signal?: AbortSignal): Promise<NewsArticle[]> {
-  const response = await fetch(NEWS_API_URL, { signal });
-  if (!response.ok) {
+  let response = await fetch(NEWS_API_URL, { signal });
+  let body = await response.text();
+  const responseIsHtml =
+    response.headers.get('content-type')?.includes('text/html') ||
+    /^\s*</.test(body);
+  const shouldUseCpanelFallback =
+    import.meta.env.PROD &&
+    !configuredNewsApiUrl &&
+    (response.status === 404 || (response.ok && responseIsHtml));
+
+  if (!response.ok && !shouldUseCpanelFallback) {
     throw new Error(`The news service returned HTTP ${response.status}.`);
   }
 
-  const articles = readNewsList(await response.json());
+  if (shouldUseCpanelFallback) {
+    response = await fetch('/fmc_admin/api/news', { signal });
+    if (!response.ok) {
+      throw new Error(`The cPanel news service returned HTTP ${response.status}.`);
+    }
+    body = await response.text();
+    if (
+      response.headers.get('content-type')?.includes('text/html') ||
+      /^\s*</.test(body)
+    ) {
+      throw new Error('The cPanel news service returned HTML instead of JSON.');
+    }
+  }
+
+  let payload: unknown;
+  try {
+    payload = JSON.parse(body);
+  } catch (error) {
+    if (error instanceof SyntaxError) {
+      throw new Error('The news service returned an invalid JSON response.');
+    }
+    throw error;
+  }
+
+  const articles = readNewsList(payload);
   if (!articles.every(isNewsArticle)) {
     throw new Error('The news API returned an article that does not match the expected schema.');
   }

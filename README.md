@@ -22,6 +22,8 @@ The supplied cPanel host currently has a certificate hostname mismatch, so the l
 2. Upload the **contents** of `dist/` to the website's document root. The included `public/.htaccess` is copied into `dist/` and provides SPA fallback for routes such as `/signin` and `/departments/...`, while allowing `/fmc_admin/...` requests to reach cPanel.
 3. Confirm that HTTPS is enabled for both the website and API. If deployed under a subdirectory rather than the domain root, adjust the `.htaccess` rewrite base and the API path accordingly.
 
+If a production build uses the default `/api/news` URL on a static FTP host, the frontend detects an HTML/404 response from that route and retries `/fmc_admin/api/news` on the same host. Setting `VITE_NEWS_API_URL` as above is still recommended so the site requests the correct API directly.
+
 `VITE_NEWS_API_URL` is embedded in the frontend at build time and is public. Rebuild after changing it. The default `/api/news` is intended for Vercel; a static FTP deployment needs the cPanel path or another server-side proxy.
 
 ## Verify the deployment
