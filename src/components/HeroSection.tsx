@@ -24,6 +24,19 @@ const HERO_COLORS = [
   { from: '#78350f', via: '#b45309', to: '#451a03', accent: '#f59e0b', glow: 'rgba(245, 158, 11, 0.25)' },
 ];
 
+const HERO_HEADLINES = [
+  { prefix: '', highlight: 'Compassionate care', suffix: ' and modern medicine' },
+  { prefix: '', highlight: 'Prompt care', suffix: ' when every second counts' },
+  { prefix: '', highlight: 'World-class medicine', suffix: ', right here at home' },
+  { prefix: 'Where healing meets ', highlight: 'genuine human care', suffix: '' },
+  { prefix: 'Leading the way in ', highlight: 'modern healthcare', suffix: '' },
+  { prefix: 'Trusted hands and ', highlight: 'advanced medical care', suffix: '' },
+  { prefix: '', highlight: 'Your health', suffix: ', our highest calling' },
+  { prefix: 'Precision diagnostics and ', highlight: 'compassionate recovery', suffix: '' },
+  { prefix: '', highlight: 'Excellence', suffix: ' in every ward and clinic' },
+  { prefix: 'A ', highlight: 'healthier Delta', suffix: ' starts right here' },
+];
+
 interface HeroSectionProps {
   articles: NewsArticle[];
   isLoading: boolean;
@@ -45,6 +58,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 }) => {
   const heroArticles = articles.slice(0, 10);
 
+  const [heroHeadline] = React.useState(
+    () => HERO_HEADLINES[Math.floor(Math.random() * HERO_HEADLINES.length)]
+  );
   const [activeIndex, setActiveIndex] = React.useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = React.useState(true);
   const activeArticle = heroArticles[activeIndex];
@@ -118,10 +134,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
             {/* Main Headline (From FMC reference) */}
             <h1 className="text-3xl sm:text-4xl lg:text-3xl xl:text-5xl font-extrabold text-slate-900 font-heading tracking-tight leading-[1.15] mb-3">
-              A warm welcome and{' '}
-              <span className="text-emerald-700 underline decoration-emerald-400/50 decoration-wavy decoration-2">
-                stellar service
-              </span>
+              {heroHeadline.prefix}
+              <span className="text-emerald-700">{heroHeadline.highlight}</span>
+              {heroHeadline.suffix}
             </h1>
 
             {/* Subtitle (From FMC reference) */}

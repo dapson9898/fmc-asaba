@@ -1,8 +1,8 @@
 import mdPhoto from '../assets/images/fmc_management_md.jpg';
 import cmacPhoto from '../assets/images/CMAC.jpeg';
-import adminPhoto from '../assets/images/fmc_management_admin.jpg';
+import adminPhoto from '../assets/images/fmc_,management_admin.jpeg';
 import dcmacPhoto from '../assets/images/dcmac.png';
-import financePhoto from '../assets/images//DIRECTOR_financr.jpeg';
+import financePhoto from '../assets/images/fmc_management_finance 1.png';
 
 export interface ManagementMember {
   id: string;
@@ -84,7 +84,7 @@ export const MANAGEMENT_TEAM: ManagementMember[] = [
   {
     id: 'mr-omonigho-a',
     name: 'Mrs. Ndibe Rosemary Essogbuzie',
-    role: 'Director of Finance and Accounts',
+    role: 'Ag. Director of Finance and Accounts',
     category: 'Finance & Treasury',
     image: financePhoto,
     officeTitle: 'Director of Finance and Accounts (DFA)',

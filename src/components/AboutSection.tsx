@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Eye, Compass, ShieldCheck, ArrowRight, X, Calendar, CheckCircle2, Award, Building, Sparkles } from 'lucide-react';
-import aboutImage from '../assets/images/unnamed.webp';
+import aboutImage from '../assets/images/fmc_entrance.png';
 
 interface AboutSectionProps {
   onExploreDepartments?: () => void;
@@ -126,15 +126,15 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onExploreDepartments
             </div>
           </div>
 
-          {/* Right Column: Circular Hospital Staff Visual */}
+          {/* Right Column: Hospital entrance visual */}
           <div className="lg:col-span-5 flex justify-center items-center">
-            <div className="relative w-72 h-72 sm:w-96 sm:h-96 lg:w-[420px] lg:h-[420px]">
-              {/* Outer Decorative Glow & Accent Rings */}
-              <div className="absolute inset-0 rounded-full bg-emerald-100/60 scale-105 filter blur-xs animate-pulse" />
-              <div className="absolute inset-0 rounded-full border-4 border-emerald-400/40" />
+            <div className="relative w-full max-w-[500px] aspect-[4/3]">
+              {/* Outer Decorative Glow & Accent Border */}
+              <div className="absolute inset-0 rounded-3xl bg-emerald-100/60 scale-105 filter blur-xs animate-pulse" />
+              <div className="absolute inset-0 rounded-3xl border-4 border-emerald-400/40" />
 
-              {/* Circular Photo */}
-              <div className="relative w-full h-full rounded-full overflow-hidden border-8 border-white shadow-2xl bg-slate-900">
+              {/* Rounded rectangular photo */}
+              <div className="relative w-full h-full rounded-3xl overflow-hidden border-8 border-white shadow-2xl bg-slate-900">
                 <img
                   src={aboutImage}
                   alt="Main entrance of Federal Medical Centre Asaba"

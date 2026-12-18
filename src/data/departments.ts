@@ -43,6 +43,7 @@ import seviPortrait from '../assets/images/HOD_social_welfare.jpg'
 import audPortrait from '../assets/images/HOD_internal_audit.jpg'
 import socialPortrait from '../assets/images/HOD_social_welfare.jpg'
 import storePortrait from '../assets/images/HOD_stores.jpg'
+import defaultTeamPhoto from '../assets/images/group_img.jpg'
 
 export interface DepartmentService {
   title: string;
@@ -114,7 +115,7 @@ export const DEPARTMENT_CONTENT: Record<string, DepartmentContent> = {
   vision: 'To provide gold-standard emergency and critical resuscitation services with minimal door-to-treatment intervals, compassionate care, and zero tolerance for preventable emergency delays.',
   contactEmail: fmcemail,
   portrait: aePortrait,
-  teamImage: itTeamPhoto,
+  teamImage: defaultTeamPhoto,
   services: [],
   stats: [
     { value: '24/7', label: 'Emergency Coverage' },
@@ -128,7 +129,7 @@ export const DEPARTMENT_CONTENT: Record<string, DepartmentContent> = {
   vision: 'To remain a leading sentinel hub for biomedical research, infectious disease vigilance, and evidence-based outbreak control in the South-South and across Nigeria.',
   contactEmail: 'cdcr@fmcasaba.org',
   portrait: cdcrPortrait,
-  teamImage: itTeamPhoto,
+  teamImage: defaultTeamPhoto,
   services: [
     { title: 'Infectious Disease Surveillance', description: 'Active tracking, data reporting, and epidemiological mapping of emerging communicable pathogens.' },
     { title: 'Molecular & PCR Diagnostics', description: 'High-precision viral and bacterial identification in accredited biosafety laboratories.' },
@@ -148,7 +149,7 @@ export const DEPARTMENT_CONTENT: Record<string, DepartmentContent> = {
   vision: 'To provide efficient, safe and prompt anaesthesia services, adequate pain relief services and high standard critical care and resuscitative services to our clients and patients.',
   contactEmail: 'lordoyerior2013@gmail.com',
   portrait: anaPortrait,
-  teamImage: itTeamPhoto,
+  teamImage: anaTeamPhoto,
   services: [],
   stats: [
     { value: '8', label: 'Full-Time Consultants' },
@@ -162,7 +163,7 @@ export const DEPARTMENT_CONTENT: Record<string, DepartmentContent> = {
   vision: 'To champion oral health literacy and provide painless, state-of-the-art dental and maxillofacial treatments that restore function, confidence, and smiles.',
   contactEmail: 'dentistry@fmcasaba.org',
   portrait: denPortrait,
-  teamImage: itTeamPhoto,
+  teamImage: defaultTeamPhoto,
   services: [
     { title: 'Oral & Maxillofacial Surgery', description: 'Surgical management of facial trauma, jaw tumors, impacted wisdom teeth, and facial reconstructions.' },
     { title: 'Conservative & Restorative Dentistry', description: 'Tooth-colored composite fillings, root canal endodontics, aesthetic crowns, and bridgework.' },
@@ -201,7 +202,7 @@ export const DEPARTMENT_CONTENT: Record<string, DepartmentContent> = {
   vision: 'To be a centre of clinical excellence in non-malignant and malignant haematology, with reliable blood banking services and dedicated sickle cell comprehensive management.',
   contactEmail: 'haematology@fmcasaba.org',
   portrait: heamPortrait,
-  teamImage: itTeamPhoto,
+  teamImage: defaultTeamPhoto,
   services: [
     { title: 'Comprehensive Sickle Cell Care', description: 'Specialized adult and paediatric hemoglobinopathy clinics with proactive pain crisis prevention.' },
     { title: 'Blood Bank & Component Therapy', description: 'Voluntary donor screening, whole blood, packed red cells, fresh frozen plasma, and platelets.' },
@@ -221,7 +222,7 @@ export const DEPARTMENT_CONTENT: Record<string, DepartmentContent> = {
   vision: 'To maintain an impregnable, digitized, patient-centric health information repository that ensures clinical continuity, absolute privacy, and robust epidemiological reporting.',
   contactEmail: 'healthrecords@fmcasaba.org',
   portrait: recPortrait,
-  teamImage: itTeamPhoto,
+  teamImage: defaultTeamPhoto,
   services: [
     { title: 'Central Patient Registration', description: 'Creation, indexing, and management of permanent electronic hospital medical record files.' },
     { title: 'Electronic Health Records (EHR) Support', description: 'Maintenance and smooth clinical access for electronic patient medical histories and case notes.' },
@@ -256,7 +257,7 @@ export const DEPARTMENT_CONTENT: Record<string, DepartmentContent> = {
   vision: 'To eliminate preventable blindness, advance accessible tertiary eye care, and champion community vision outreach across Delta State.',
   contactEmail: 'ophthalmology@fmcasaba.org',
   portrait: opthaPortrait,
-  teamImage: itTeamPhoto,
+  teamImage: defaultTeamPhoto,
   services: [
     { title: 'Micro-Surgical Cataract Surgery', description: 'Small-incision cataract surgery (SICS) and phacoemulsification with intraocular lens implantation.' },
     { title: 'Glaucoma Screening & Management', description: 'Applanation tonometry, visual field analysis, medical treatment, and surgical trabeculectomy.' },
@@ -291,7 +292,7 @@ export const DEPARTMENT_CONTENT: Record<string, DepartmentContent> = {
   vision: 'To be an internationally accredited diagnostic laboratory known for clinical precision, quality-assured turnaround times, and biomedical training.',
   contactEmail: 'pathology@fmcasaba.org',
   portrait: pathPortrait,
-  teamImage: itTeamPhoto,
+  teamImage: defaultTeamPhoto,
   services: [
     { title: 'Histopathology & Cytopathology', description: 'Surgical tissue biopsy analysis, FNAC, cancer grading, and diagnostic Pap smear screenings.' },
     { title: 'Clinical Chemistry & Toxicology', description: 'Automated electrolyte panels, organ function profiles, cardiac markers, and hormone assays.' },
@@ -311,7 +312,7 @@ export const DEPARTMENT_CONTENT: Record<string, DepartmentContent> = {
   vision: 'To empower patients to regain optimal functional capacity and physical dignity through skilled rehabilitation and compassionate therapeutic partnerships.',
   contactEmail: 'physiotherapy@fmcasaba.org',
   portrait: physioPortrait,
-  teamImage: itTeamPhoto,
+  teamImage: defaultTeamPhoto,
   services: [
     { title: 'Orthopaedic & Musculoskeletal Rehab', description: 'Post-fracture recovery, spinal rehabilitation, arthritis care, and joint replacement therapy.' },
     { title: 'Neuro-Rehabilitation Unit', description: 'Specialized stroke recovery, traumatic brain injury therapy, and nerve palsy rehabilitation.' },
@@ -345,7 +346,7 @@ export const DEPARTMENT_CONTENT: Record<string, DepartmentContent> = {
   vision: 'To be a leading center of excellence in diagnostic and interventional radiology — recognized regionally for clinical accuracy, technological innovation, and patient-centered care.',
   contactEmail: 'triumphantjossy@yahoo.com',
   portrait: defaultprofile,
-  teamImage: itTeamPhoto,
+  teamImage: defaultTeamPhoto,
   services: [],
   stats: [
     { value: '5', label: 'Imaging Service Lines' },
@@ -360,7 +361,7 @@ export const DEPARTMENT_CONTENT: Record<string, DepartmentContent> = {
   vision: 'To deliver standard and world class surgical services to our patients within the limits of available resources',
   contactEmail: 'drfredsunday@yahoo.com',
   portrait: surgPortrait,
-  teamImage: itTeamPhoto,
+  teamImage: defaultTeamPhoto,
   services: [],
   stats: [
     { value: '6', label: 'Surgical Specialties' },
@@ -412,7 +413,7 @@ export const DEPARTMENT_CONTENT: Record<string, DepartmentContent> = {
   vision: 'To foster an institution-wide culture of fiscal integrity, operational transparency, and proactive risk mitigation aligned with federal public sector governance standards.',
   contactEmail: 'internalaudit@fmcasaba.org',
   portrait: audPortrait,
-  teamImage: itTeamPhoto,
+  teamImage: defaultTeamPhoto,
   services: [
     { title: 'Financial & Pre-Payment Auditing', description: 'Systematic vetting and compliance verification of procurement vouchers and hospital disbursements.' },
     { title: 'Revenue Assurance & Remittance Vetting', description: 'Real-time auditing of hospital billing, collections, electronic receipts, and treasury remittances.' },
@@ -461,7 +462,7 @@ export const DEPARTMENT_CONTENT: Record<string, DepartmentContent> = {
   vision: 'To make FMC Asaba the most responsive, patient-friendly, and accountable healthcare institution in Nigeria where every citizen receives prompt and courteous service.',
   contactEmail: 'servicom@fmcasaba.org',
   portrait: seviPortrait,
-  teamImage: itTeamPhoto,
+  teamImage: defaultTeamPhoto,
   services: [
     { title: 'Customer Care & Hospital Helpdesks', description: 'Frontline guidance, patient wayfinding assistance, and compassionate enquiry resolution.' },
     { title: 'Complaints & Grievance Investigation', description: 'Impartial, transparent investigation and swift redress of patient service grievances.' },
@@ -496,7 +497,7 @@ export const DEPARTMENT_CONTENT: Record<string, DepartmentContent> = {
   vision: 'To maintain an efficient, transparent, and resilient hospital supply chain with zero stock-outs of vital medical consumables and accountable asset tracking.',
   contactEmail: 'stores@fmcasaba.org',
   portrait: storePortrait,
-  teamImage: itTeamPhoto,
+  teamImage: defaultTeamPhoto,
   services: [
     { title: 'Medical Consumables Warehousing', description: 'Secure, climate-controlled warehousing of surgical dressings, syringes, and clinical consumables.' },
     { title: 'Digital Inventory & Stock Requisitions', description: 'Streamlined digital requests, automated order approvals, and electronic inventory tracking.' },
@@ -516,7 +517,7 @@ export const DEPARTMENT_CONTENT: Record<string, DepartmentContent> = {
   vision: 'To build a laboratory capacity that is reliable, efficient and that can stand the test of time and rise up to the challenges of emerging and re-emerging infectious diseases.',
   contactEmail: 'dokkiola@yahoo.com',
   portrait: microPortrait,
-  teamImage: itTeamPhoto,
+  teamImage: defaultTeamPhoto,
   services: [],
   stats: [
     { value: 'Setup', label: 'Structures, Equipment & Personnel in Progress' },
@@ -530,7 +531,7 @@ export const DEPARTMENT_CONTENT: Record<string, DepartmentContent> = {
   vision: 'NHIA is committed to achieve financial access to quality health care for  all Nigerians',
   contactEmail: 'geraldineuzoma4@gmail.com',
   portrait: nhiaPortrait,
-  teamImage: nhiaTeamPhoto,
+  teamImage: defaultTeamPhoto,
   services: [],
   stats: [
     { value: '24/7', label: 'Service, Monday to Sunday' },
@@ -545,7 +546,7 @@ export const DEPARTMENT_CONTENT: Record<string, DepartmentContent> = {
   vision: 'Our vision is to provide quality services comparable with international standards. Our diversity is our pride and patient satisfaction is where our strength lies',
   contactEmail: 'chuckizligit@yahoo.com',
   portrait: orthoPortrait,
-  teamImage: orthoTeamPhoto,
+  teamImage: defaultTeamPhoto,
   services: [],
   stats: [
     { value: '2021', label: 'Year Created' },
@@ -560,7 +561,7 @@ export const DEPARTMENT_CONTENT: Record<string, DepartmentContent> = {
   vision: 'Our Vision:\nTo be an outstanding Medical Laboratory in the delivery of qualitative and affordable Medical Laboratory Services, development of skilled manpower through training and research.',
   contactEmail: 'mfon.effiong@fmcasaba.org',
   portrait: labPortrait,
-  teamImage: labTeamPhoto,
+  teamImage: defaultTeamPhoto,
   services: [],
   stats: [
     { value: '8', label: 'Laboratory Divisions' },
