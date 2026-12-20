@@ -1,13 +1,14 @@
-const DEFAULT_NEWS_API_URL =
-  'https://diplomatic-emerald-hare.198-54-125-32.cpanel.site/fmc_admin/api/news';
-
 export default async function handler(request, response) {
   if (request.method !== 'GET') {
     response.setHeader('Allow', 'GET');
     return response.status(405).json({ error: 'Method not allowed.' });
   }
 
-  const targetUrl = process.env.NEWS_API_URL || DEFAULT_NEWS_API_URL;
+  const targetUrl = process.env.NEWS_API_URL;
+  if (!targetUrl) {
+    return response.status(500).json({ error: 'The news service is not configured.' });
+  }
+
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 10000);
 

@@ -1,7 +1,7 @@
 import React from 'react';
 import { X, Calendar, Share2, ArrowLeft, CheckCircle2 } from 'lucide-react';
 import { NewsArticle } from '../types';
-import { formatNewsDate, getNewsImage, getNewsImages } from '../data/newsApi';
+import { formatNewsDate, getNewsImage, getNewsImages, handleNewsImageError } from '../data/newsApi';
 import { sanitizeNewsHtml } from '../data/sanitizeNewsHtml';
 
 interface NewsArticleModalProps {
@@ -65,6 +65,7 @@ export const NewsArticleModal: React.FC<NewsArticleModalProps> = ({ article, onC
           <div className="relative h-64 sm:h-80 w-full overflow-hidden bg-slate-900">
             <img
               src={getNewsImage(article, activeImageIndex)}
+              onError={handleNewsImageError}
               alt={`${article.title}${articleImages.length > 1 ? `, image ${activeImageIndex + 1}` : ''}`}
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover"
@@ -100,6 +101,7 @@ export const NewsArticleModal: React.FC<NewsArticleModalProps> = ({ article, onC
                   >
                     <img
                       src={image}
+                      onError={handleNewsImageError}
                       alt=""
                       referrerPolicy="no-referrer"
                       className="h-full w-full object-cover"

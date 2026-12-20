@@ -1,7 +1,7 @@
 import React from 'react';
 import { Search, Calendar, ArrowRight, ArrowLeft, Sparkles, BookOpen } from 'lucide-react';
 import { NewsArticle } from '../types';
-import { formatNewsDate, getNewsImage } from '../data/newsApi';
+import { formatNewsDate, getNewsImage, handleNewsImageError } from '../data/newsApi';
 
 interface CompleteNewsPageProps {
   articles: NewsArticle[];
@@ -84,6 +84,7 @@ export const CompleteNewsPage: React.FC<CompleteNewsPageProps> = ({
                 <div className="relative h-48 sm:h-52 w-full overflow-hidden bg-slate-900">
                   <img
                     src={getNewsImage(article)}
+                    onError={handleNewsImageError}
                     alt=""
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

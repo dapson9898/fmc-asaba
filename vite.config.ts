@@ -4,9 +4,6 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig, loadEnv, Plugin} from 'vite';
 
-const DEFAULT_NEWS_API_URL =
-  'http://diplomatic-emerald-hare.198-54-125-32.cpanel.site/fmc_admin/api/news';
-
 function mediaPlugin(): Plugin {
   return {
     name: 'vite-plugin-aistudio-media',
@@ -66,9 +63,34 @@ function mediaPlugin(): Plugin {
 }
 // LINT.ThenChange(//depot/google3/java/com/google/alkali/boq/makersuite/applet_dev_service/templates/initializers/react_theme/vite.config.ts:aistudio_media_plugin)
 
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ mode, command }) => {
   const env = loadEnv(mode, process.cwd(), '');
-  const newsApiUrl = new URL(env.NEWS_API_URL || DEFAULT_NEWS_API_URL);
+  const configuredNewsApiPath = env.VITE_NEWS_API_URL?.trim();
+  const configuredNewsImageBasePath = env.VITE_NEWS_IMAGE_BASE_PATH?.trim();
+  if (
+    configuredNewsApiPath &&
+    (!configuredNewsApiPath.startsWith('/') || configuredNewsApiPath.startsWith('//'))
+  ) {
+    throw new Error('VITE_NEWS_API_URL must be a same-origin path, not an absolute URL.');
+  }
+  if (
+    configuredNewsImageBasePath &&
+    (!configuredNewsImageBasePath.startsWith('/') ||
+      configuredNewsImageBasePath.startsWith('//'))
+  ) {
+    throw new Error('VITE_NEWS_IMAGE_BASE_PATH must be a same-origin path, not an absolute URL.');
+  }
+
+  let newsApiUrl: URL | undefined;
+  if (command === 'serve') {
+    if (!env.NEWS_API_URL) {
+      throw new Error('NEWS_API_URL must be set in .env to run the local news proxy.');
+    }
+    newsApiUrl = new URL(env.NEWS_API_URL);
+  }
+  const imagePublicPath = newsApiUrl
+    ? newsApiUrl.pathname.replace(/\/api\/news\/?$/, '/public/')
+    : '';
 
   return {
     plugins: [react(), tailwindcss(), mediaPlugin()],
@@ -82,15 +104,29 @@ export default defineConfig(({ mode }) => {
       port: 3000,
       hmr: process.env.DISABLE_HMR !== 'true',
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
-      proxy: {
-        '/api/news': {
-          target: newsApiUrl.origin,
-          changeOrigin: true,
-          secure: true,
-          rewrite: (requestPath) =>
-            requestPath.replace(/^\/api\/news/, newsApiUrl.pathname),
-        },
-      },
+      proxy: newsApiUrl
+        ? {
+            '/api/news-image': {
+              target: newsApiUrl.origin,
+              changeOrigin: true,
+              secure: true,
+              rewrite: (requestPath) => {
+                const imagePath = new URL(requestPath, 'http://localhost').searchParams.get('path');
+                if (!imagePath || !/^uploads\/news\/[A-Za-z0-9._-]+$/i.test(imagePath)) {
+                  return `${imagePublicPath}invalid-image-path`;
+                }
+                return `${imagePublicPath}${imagePath}`;
+              },
+            },
+            '/api/news': {
+              target: newsApiUrl.origin,
+              changeOrigin: true,
+              secure: true,
+              rewrite: (requestPath) =>
+                requestPath.replace(/^\/api\/news/, newsApiUrl.pathname),
+            },
+          }
+        : undefined,
     },
   };
 });

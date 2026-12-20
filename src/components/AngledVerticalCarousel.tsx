@@ -1,7 +1,7 @@
 import React from 'react';
 import { ChevronUp, ChevronDown, Play, Pause } from 'lucide-react';
 import { NewsArticle } from '../types';
-import { formatNewsDate, getNewsImage } from '../data/newsApi';
+import { formatNewsDate, getNewsImage, handleNewsImageError } from '../data/newsApi';
 
 interface AngledVerticalCarouselProps {
   articles: NewsArticle[];
@@ -122,6 +122,7 @@ export const AngledVerticalCarousel: React.FC<AngledVerticalCarouselProps> = ({
                   <div className="relative w-11 h-11 xl:w-14 xl:h-14 rounded-lg overflow-hidden shrink-0 border border-white/20 shadow-xs">
                     <img
                       src={getNewsImage(article)}
+                      onError={handleNewsImageError}
                       alt=""
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"

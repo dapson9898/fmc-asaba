@@ -1,9 +1,15 @@
+import type { SyntheticEvent } from 'react';
 import { NewsArticle } from '../types';
 import sampleNewsImage from '../assets/images/Sample_news.png';
 
-const configuredNewsApiUrl = import.meta.env.VITE_NEWS_API_URL?.trim();
+const configuredNewsApiPath = import.meta.env.VITE_NEWS_API_URL?.trim();
+const configuredNewsImageBasePath = import.meta.env.VITE_NEWS_IMAGE_BASE_PATH?.trim().replace(/\/+$/, '');
+const isStaticCpanelBuild = import.meta.env.PROD && Boolean(configuredNewsImageBasePath);
+const isCpanelApiPath =
+  isStaticCpanelBuild || /^\/fmc_admin\/api\/news\/?$/.test(configuredNewsApiPath ?? '');
 
-export const NEWS_API_URL = configuredNewsApiUrl || '/api/news';
+export const NEWS_API_URL =
+  configuredNewsApiPath || (isStaticCpanelBuild ? '/fmc_admin/api/news' : '/api/news');
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null;
@@ -55,7 +61,7 @@ export async function fetchNewsArticles(signal?: AbortSignal): Promise<NewsArtic
     /^\s*</.test(body);
   const shouldUseCpanelFallback =
     import.meta.env.PROD &&
-    !configuredNewsApiUrl &&
+    !configuredNewsApiPath &&
     (response.status === 404 || (response.ok && responseIsHtml));
 
   if (!response.ok && !shouldUseCpanelFallback) {
@@ -103,13 +109,36 @@ export const getNewsImages = (article: NewsArticle): string[] =>
       const trimmedImage = image.trim();
       const compactImage = trimmedImage.replace(/\s/g, '');
 
-      return /^\/9j\/[A-Za-z0-9+/]*={0,2}$/.test(compactImage)
-        ? `data:image/jpeg;base64,${compactImage}`
-        : trimmedImage;
+      if (/^\/9j\/[A-Za-z0-9+/]*={0,2}$/.test(compactImage)) {
+        return `data:image/jpeg;base64,${compactImage}`;
+      }
+
+      if (/^https?:\/\//i.test(trimmedImage) || trimmedImage.startsWith('//')) {
+        return trimmedImage;
+      }
+
+      const relativeImagePath = trimmedImage.replace(/^\/+/, '');
+      if (!/^uploads\/news\/[A-Za-z0-9._-]+$/i.test(relativeImagePath)) {
+        return trimmedImage;
+      }
+
+      if (isStaticCpanelBuild && configuredNewsImageBasePath) {
+        return `${configuredNewsImageBasePath}/${relativeImagePath}`;
+      }
+
+      return isCpanelApiPath
+        ? `/fmc_admin/public/${relativeImagePath}`
+        : `/api/news-image?path=${encodeURIComponent(relativeImagePath)}`;
     });
 
 export const getNewsImage = (article: NewsArticle, index = 0): string =>
   getNewsImages(article)[index] ?? sampleNewsImage;
+
+export const handleNewsImageError = (event: SyntheticEvent<HTMLImageElement>): void => {
+  const image = event.currentTarget;
+  const fallbackUrl = new URL(sampleNewsImage, document.baseURI).href;
+  if (image.src !== fallbackUrl) image.src = sampleNewsImage;
+};
 
 export const formatNewsDate = (date: string): string => {
   const parsedDate = new Date(date);

@@ -11,7 +11,7 @@ import {
   Award,
   Clock,
 } from 'lucide-react';
-import { formatNewsDate, getNewsImage } from '../data/newsApi';
+import { formatNewsDate, getNewsImage, handleNewsImageError } from '../data/newsApi';
 import { NewsArticle } from '../types';
 import { MDWelcomeCard } from './MDWelcomeCard';
 import { AngledVerticalCarousel } from './AngledVerticalCarousel';
@@ -202,6 +202,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <img
                 key={activeArticle.id}
                 src={getNewsImage(activeArticle)}
+                onError={handleNewsImageError}
                 alt=""
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover object-center scale-105 animate-[fadeIn_0.8s_ease-out] transition-all duration-1000 filter brightness-45 contrast-110 saturate-120"
